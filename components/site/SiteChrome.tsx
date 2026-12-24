@@ -8,12 +8,12 @@ export function SiteHeader({ config, currentPath = '/' }: { config: SiteConfig; 
   return <header className="ss-header ss-lines mic-header" data-chrome="site">
     <a className="mic-skip" href="#main">{ui.skip}</a>
     <div className="ss-header-row ss-repel">
-      <a className="ss-brand ss-cluster" href="/" aria-label={ui.homeLink}>
+      <a className="ss-brand ss-cluster" href="/" aria-current={currentPath === "/" ? "page" : undefined} aria-label={ui.homeLink}>
         {config.brandLogo && <img src={config.brandLogo} alt="" width={32} height={32} />}
         {config.brandName}
       </a>
       <nav aria-label={ui.mainNav} className="mic-nav">
-        {links.map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
+        {links.filter(link => link.href !== "/").map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
         <a href="/contact/" aria-current={currentPath === '/contact/' ? 'page' : undefined}>{ui.contactNav}</a>
       </nav>
       <details className="mic-menu"><summary>{ui.menu}</summary><nav aria-label={ui.mainNav}>

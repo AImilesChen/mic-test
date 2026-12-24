@@ -85,3 +85,12 @@ button:not(:disabled), summary { cursor:pointer; }
   .mic-menu { display:block; }
   .mic-action .ss-primary { inline-size:100%; }
 }
+.mic-index,.mic-message,.mic-message label {display:grid;gap:8px}
+.mic-message {gap:16px;min-width:0}
+.mic-message :is(input,textarea){width:100%;min-width:0;background:var(--background);color:inherit;border:2px solid currentColor;border-radius:8px;padding:12px;font:inherit}
+.mic-message :is(input,textarea):hover{border-color:var(--accent)}
+.mic-message :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mic-message button{padding:14px;background:var(--accent);color:var(--on-accent);border-radius:var(--radius);cursor:pointer;font-weight:700}
+.mic-message button:hover{filter:brightness(.86)}.mic-message button:active{filter:brightness(.7)}.mic-message button:disabled{opacity:.6}
+.mic-back,.mic-index a{display:inline-block;text-decoration:underline;text-underline-offset:4px;min-height:28px}
+main p a, main .ss-lead a { text-decoration: underline; text-underline-offset: .16em; }

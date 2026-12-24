@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Field, PrimaryAction, ToolFrame } from '@/components/Layout';
+import { Field, PrimaryAction } from '@/components/Layout';
 import { encodeMicWav } from '@/lib/mic-audio';
 import { formatMessage, type uiStringsFor } from '@/lib/ui-strings';
 
@@ -202,10 +202,10 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
   const showLive = phase === 'ready' || recording;
   const showTake = take && (phase === 'success' || phase === 'error');
   const action = pending ? ui.cancel : phase === 'ready' ? ui.recordMic : phase === 'recording' ? ui.stopMic : phase === 'finalizing' ? ui.finalizing : phase === 'success' ? ui.againMic : phase === 'error' ? ui.retryMic : ui.startMic;
-  return <div data-capability="mic-capture">
-    <ToolFrame id="tool" label={ui.mic} className="mic-tool" state={recording ? 'working' : phase === 'success' || phase === 'error' ? phase : 'idle'} error={error?.code}>
+  return <div id="tool" data-capability="mic-capture" data-operation="mic-capture" data-state={recording ? 'working' : phase} data-error={error?.code}>
+    <section className="ss-tool mic-tool" aria-label={ui.mic}>
       <Field label={ui.mic} htmlFor="microphone">
-        <select className="ss-field-control" id="microphone" data-input="microphone" value={selected} disabled={pending || recording} onChange={e => void connect(e.target.value)}>
+        <select className="ss-field-control" id="microphone" data-tool-input="microphone" data-input="microphone" value={selected} disabled={pending || recording} onChange={e => { if (selected !== e.target.value) void connect(e.target.value); }}>
           <option value="default">{ui.defaultMic}</option>
           {devices.map((d, i) => <option key={d.deviceId} value={d.deviceId}>{d.label || formatMessage(ui.unnamedMic, { number: i + 1 })}</option>)}
         </select>
@@ -240,7 +240,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
       <div className="mic-action">
         {error && <p role="alert" className="mic-error">{error.text}</p>}
         {pending && <p role="status">{ui.waitingMic}</p>}
-        <PrimaryAction data-cta="primary" aria-busy={phase === 'finalizing' || undefined} disabled={phase === 'finalizing'} onClick={() => {
+        <PrimaryAction data-tool-primary data-cta="primary" aria-busy={phase === 'finalizing' || undefined} disabled={phase === 'finalizing'} onClick={() => {
           if (pending) { request.current++; release(); setPhase(take ? 'success' : 'idle'); }
           else if (phase === 'ready') record();
           else if (phase === 'recording') stop();
@@ -248,6 +248,6 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         }}>{action}</PrimaryAction>
         {phase === 'idle' && <p>{ui.micHint}</p>}
       </div>
-    </ToolFrame>
+    </section>
   </div>;
 }

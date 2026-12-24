@@ -1,3 +1,5 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -202,6 +204,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const api = await handleShipsiteAuth(request, env) || await handleShipsiteRelay(request, env) || await inbox(request, env);
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -222,6 +226,7 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
@@ -247,3 +252,38 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+async function inbox(request, env) {
+  const url = new URL(request.url);
+  const event = url.pathname === '/api/_site/events';
+  if (!event && url.pathname !== '/api/contact') return null;
+  const fail = status => Response.json({ok:false},{status});
+  if (request.method !== 'POST') return fail(405);
+  if (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin) return fail(403);
+  const raw = await request.text();
+  if (raw.length > 16000) return fail(413);
+  let data;
+  try { data = JSON.parse(raw); } catch { return fail(400); }
+  if (!data || typeof data !== 'object') return fail(400);
+  const id = crypto.randomUUID().replaceAll('-','').slice(0,16);
+  const now = new Date().toISOString();
+  if (event) {
+    const {name,path} = data;
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name || '') || /^(purchase|refund|checkout_started|checkout_completed)$/.test(name)) return fail(400);
+    const props = {};
+    for (const [k,v] of Object.entries(data.props || {})) {
+      if (/^(retry|probe|site_version_id|utm_source|utm_medium|utm_campaign|utm_content|operation|capability|tool|tool_id|reason|error|duration_ms|moment|where|step|result|format|variant|experiment|offer|product|source|device|mode|language|referrer_host)$/.test(k) && ['string','number','boolean'].includes(typeof v) && String(v).length <= 120 && !/[?@]/.test(String(v))) props[k] = v;
+    }
+    if (request.headers.get('x-shipsite-probe') === '1' || request.headers.has('x-shipsite-qa-visit')) props.probe=1;
+    await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id,name,String(path || '/').split(/[?#]/)[0].slice(0,120),JSON.stringify(props),now,'').run();
+  } else {
+    const email = String(data.email || '').trim(), message = String(data.message || '').trim();
+    if (!message || message.length > 5000 || email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return fail(400);
+    const visitor = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(now.slice(0,13)+request.headers.get('cf-connecting-ip')));
+    await env.DB.prepare('DELETE FROM contact_limits WHERE expires < ?').bind(Date.now()).run();
+    const limit = await env.DB.prepare('INSERT INTO contact_limits VALUES(?,?,1) ON CONFLICT(visitor) DO UPDATE SET hits=hits+1 RETURNING hits').bind(Array.from(new Uint8Array(visitor)).join('-'),Date.now()+3600000).first();
+    if (limit.hits > 10) return fail(429);
+    await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({name:'',email,message}),now).run();
+  }
+  return Response.json({ok:true});
+}
