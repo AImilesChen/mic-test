@@ -54,6 +54,7 @@ const primary = {
   clear: "Clear",
   micBlocked: "Microphone access was blocked. Allow it in your browser settings, then try again.",
   micMissing: "No microphone was found. Connect an input, then try again.",
+  micSelectedMissing: "The selected microphone is unavailable. Reconnect it and retry, or choose System default in the microphone list.",
   micUnavailable: "Your microphone couldn’t be opened. Check the connection or close another app using it, then try again.",
   micUnsupported: "This browser cannot record here. Open Mic Test in an up-to-date browser over HTTPS.",
   micEnded: "The microphone disconnected. Reconnect it and start the test again.",

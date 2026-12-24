@@ -10,6 +10,14 @@ type Live = { stream: MediaStream; context: AudioContext; source: MediaStreamAud
 type Take = { url: string; name: string; seconds: number; peaks: number[] };
 const limit = 10;
 
+async function listInputs() {
+  try {
+    return (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  } catch {
+    return []; // Device discovery is optional.
+  }
+}
+
 function Wave({ values, label }: { values: readonly number[]; label: string }) {
   return <svg className="mic-wave" viewBox="0 0 600 64" preserveAspectRatio="none" role="img" aria-label={label}>
     <path d="M0 32H600" stroke="currentColor" opacity=".32" />
@@ -33,18 +41,22 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
   const audio = useRef<HTMLAudioElement>(null);
   const live = useRef<Live | null>(null);
   const request = useRef(0);
+  const cancelSetup = useRef<(() => void) | null>(null);
   const frame = useRef(0);
   const capture = useRef<{ node: AudioWorkletNode; chunks: Float32Array[]; length: number; stop: boolean; timer: number } | null>(null);
   const ownedUrl = useRef('');
 
   function release() {
+    cancelSetup.current?.();
+    cancelSetup.current = null;
     cancelAnimationFrame(frame.current);
     const job = capture.current;
     capture.current = null;
-    if (job) { clearTimeout(job.timer); job.node.port.onmessage = null; job.node.disconnect(); }
+    if (job) { clearTimeout(job.timer); job.node.port.onmessage = null; job.node.port.close(); job.node.onprocessorerror = null; job.node.disconnect(); }
     const input = live.current;
     live.current = null;
     if (!input) return;
+    input.source.disconnect();
     input.stream.getTracks().forEach(t => t.stop());
     void input.context.close().catch(() => {});
   }
@@ -66,36 +78,62 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     setError(undefined);
     setPhase('permission');
     let stream: MediaStream | undefined;
-    let context: AudioContext | undefined;
     let stage = 'permission';
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) { fail('unsupported', ui.micUnsupported); return; }
-      context = new AudioContext();
-      const resumed = context.resume().catch(() => {});
-      stream = await navigator.mediaDevices.getUserMedia({ audio: id === 'default' ? true : { deviceId: { exact: id } } });
-      if (ticket !== request.current) return;
+      const context = new AudioContext();
+      cancelSetup.current = () => {
+        stream?.getTracks().forEach(t => t.stop());
+        void context.close().catch(() => {});
+      };
+      const resumed = context.resume().then(() => true, () => false);
+      const open = (deviceId: string) => navigator.mediaDevices.getUserMedia({
+        audio: deviceId === 'default' ? true : { deviceId: { exact: deviceId } }
+      });
+      try {
+        stream = await open(id);
+      } catch (err) {
+        if (ticket !== request.current || id !== 'default' || !(err instanceof Error) || err.name !== 'NotFoundError') throw err;
+        const inputs = await listInputs();
+        if (ticket !== request.current || !inputs.length) throw err;
+        // Before permission some browsers expose only an anonymous input.
+        const available = inputs.find(d => d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications');
+        stream = await open(available?.deviceId || 'default');
+      }
+      if (ticket !== request.current) {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
       stage = 'capture_load';
       if (!context.audioWorklet) { fail('unsupported', ui.micUnsupported); return; }
       await context.audioWorklet.addModule('/mic/capture.js');
       if (ticket !== request.current) return;
-      await resumed;
+      const running = await resumed;
       if (ticket !== request.current) return;
+      if (!running) { fail('capture_load', ui.micLoadFailed); return; }
+      const track = stream.getAudioTracks()[0];
+      if (!track || track.readyState !== 'live') { fail('disconnected', ui.micEnded); return; }
       const source = context.createMediaStreamSource(stream);
       const meter = context.createAnalyser();
       meter.fftSize = 1024;
       source.connect(meter);
       const input = { stream, context, source, meter };
+      cancelSetup.current = null;
       live.current = input;
-      const track = stream.getAudioTracks()[0];
       setName(track.label || ui.defaultMic);
       track.addEventListener('ended', () => {
         if (live.current !== input) return;
         release();
         fail('disconnected', ui.micEnded);
       });
-      void navigator.mediaDevices.enumerateDevices().then(list => {
-        if (live.current === input) setDevices(list.filter(d => d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default'));
-      }).catch(() => {});
+      void listInputs().then(inputs => {
+        if (live.current !== input) return;
+        const choices = inputs.filter(d => d.deviceId && d.deviceId !== 'default');
+        // Keep the explicit selection visible even if discovery loses it.
+        const previous = devices.find(d => d.deviceId === id);
+        if (previous && !choices.some(d => d.deviceId === id)) choices.push(previous);
+        setDevices(choices);
+      });
       const samples = new Float32Array(meter.fftSize);
       let last = -100;
       const draw = (time: number) => {
@@ -121,16 +159,13 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
       setPhase('ready');
     } catch (err) {
       if (ticket !== request.current) return;
-      const reason = err instanceof DOMException ? err.name : '';
+      const reason = err instanceof Error ? err.name : '';
       if (stage === 'capture_load') fail(stage, ui.micLoadFailed);
       else if (reason === 'NotAllowedError' || reason === 'SecurityError') fail('permission_denied', ui.micBlocked);
-      else if (reason === 'NotFoundError' || reason === 'OverconstrainedError') fail('no_device', ui.micMissing);
-      else fail('input_unavailable', ui.micUnavailable);
+      else if (reason === 'NotFoundError' || reason === 'OverconstrainedError') fail('no_device', id === 'default' ? ui.micMissing : ui.micSelectedMissing);
+      else fail('input_unavailable', id === 'default' ? ui.micUnavailable : ui.micSelectedMissing);
     } finally {
-      if (live.current?.stream !== stream || !live.current) {
-        stream?.getTracks().forEach(t => t.stop());
-        void context?.close().catch(() => {});
-      }
+      if (ticket === request.current && cancelSetup.current) release();
     }
   }
 
@@ -227,7 +262,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
             if (!player) return;
             setPlayError(false);
             try { if (player.paused) await player.play(); else player.pause(); }
-            catch { setPlayError(true); }
+            catch { if (audio.current === player) setPlayError(true); }
           }}>{playing ? ui.pause : ui.play}</button>
           <a href={take.url} download="mic-test.wav">{ui.save}</a>
           <button className="mic-link" type="button" onClick={clear}>{ui.clear}</button>
