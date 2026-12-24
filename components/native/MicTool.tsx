@@ -220,7 +220,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         <h2>{ui.yourRecording}</h2>
         <p>{take.name} <span aria-hidden="true">/</span> {formatMessage(ui.timeSeconds, { time: Number(take.seconds.toFixed(1)) })}</p>
         <Wave values={take.peaks} label={ui.recordedWave} />
-        <audio ref={audio} src={take.url} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={e => setPosition(e.currentTarget.currentTime)} />
+        <audio ref={audio} src={take.url} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={e => setPosition(e.currentTarget.currentTime)} />
         <div className="ss-cluster mic-playback">
           <button type="button" className="ss-secondary" data-playback aria-pressed={playing} onClick={async () => {
             const player = audio.current;

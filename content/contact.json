@@ -8,26 +8,26 @@
     {
       "id": "topics",
       "title": "What to include",
-      "body": "Describe the issue in words rather than sharing a recording.",
+      "body": "Describe what happened in words. Please leave recordings and private conversations out of your message.",
       "items": [
         {
-          "title": "A test didn’t work",
-          "body": "Include your browser, how the microphone connects, and the step where it stopped. Quote any error you saw and say what you expected to happen."
+          "title": "A test stopped working",
+          "body": "Name your browser and say whether you used a built-in, Bluetooth or wired mic. Include the last step that worked and the exact error, if there was one."
         },
         {
           "title": "A suggestion",
-          "body": "Say what you were trying to check and what would have helped you finish."
+          "body": "What did you want to hear or measure? Tell us where you got stuck and what would have helped."
         },
         {
           "title": "A privacy request",
-          "body": "Say what you want to access, correct, or delete. If it concerns an earlier message, include the reply address you used. Don’t send passwords or identity documents in the form."
+          "body": "Say what you want to access, correct or delete. For an earlier message, include the reply address you used. Don’t send passwords or identity documents."
         }
       ]
     },
     {
       "id": "support-scope",
-      "title": "Other apps and repairs",
-      "body": "For microphone repairs or settings inside your meeting app, contact the device maker or app provider."
+      "title": "Problems outside the test",
+      "body": "If playback sounds clear in [Mic Test](/) but not in a call, ask the meeting app provider about its audio settings. For repairs, contact the microphone manufacturer."
     }
   ]
 }

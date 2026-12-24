@@ -1,8 +1,11 @@
+"use client";
+import { usePathname } from "next/navigation";
 import { Footer } from '@/components/Layout';
 import { uiStringsFor } from '@/lib/ui-strings';
 import type { SiteConfig } from '@/lib/site-config';
 
-export function SiteHeader({ config, currentPath = '/' }: { config: SiteConfig; currentPath?: string }) {
+export function SiteHeader({ config, currentPath: fallback }: { config: SiteConfig; currentPath?: string }) {
+  const currentPath = (usePathname() || fallback || '/').replace(/\/?$/, '/');
   const ui = uiStringsFor(config.language);
   const links = config.nav ?? [];
   return <header className="ss-header ss-lines mic-header" data-chrome="site">
