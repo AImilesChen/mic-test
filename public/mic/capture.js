@@ -4,7 +4,14 @@ class MicCapture extends AudioWorkletProcessor {
     super();
     this.buffer = new Float32Array(1024);
     this.size = 0;
-    this.port.onmessage = () => this.flush();
+    this.stopped = false;
+    this.port.onmessage = ({ data }) => {
+      if (data !== 'flush' || this.stopped) return;
+      this.stopped = true;
+      this.flush();
+      // Acknowledge after the last chunk, even at an exact buffer boundary.
+      this.port.postMessage('flushed');
+    };
   }
   flush() {
     if (!this.size) return;
@@ -13,6 +20,7 @@ class MicCapture extends AudioWorkletProcessor {
     this.size = 0;
   }
   process(inputs) {
+    if (this.stopped) return false;
     const input = inputs[0]?.[0];
     if (input) for (const value of input) {
       this.buffer[this.size++] = value;

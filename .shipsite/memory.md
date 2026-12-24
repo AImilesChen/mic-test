@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-24 · Manual mic stop requires the capture worklet to send 'flushed' after the last samples even when its buffer is empty. — why: MicTool waits for that acknowledgement to finish a take; sending only audio chunks left short recordings to time out. (from run_3cc071db-323)
