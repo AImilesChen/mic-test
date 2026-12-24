@@ -1,0 +1,24 @@
+import { Closing, Faq, HeroTool, Section, inline } from '@/components/Layout';
+import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
+import { uiStringsFor } from '@/lib/ui-strings';
+import type { NativeRouteProps } from './registry';
+import MicTool from './MicTool';
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const ui = uiStringsFor(config.language);
+  return <>
+    <SiteHeader config={config} currentPath="/" />
+    <main id="main">
+      <HeroTool title={content.h1} intro={content.heroText} className="mic-hero"><MicTool ui={ui} /></HeroTool>
+      {content.sections.map(section => section.id === 'try-it' ? <div key={section.id}>
+        {!!content.faq?.length && <Section title={ui.faq} id="faq"><Faq items={content.faq} /></Section>}
+        <Closing id={section.id} title={section.title} line={section.body} action={<a className="ss-primary" href="#tool">{content.ctas[0]?.label || ui.startMic}</a>} />
+      </div> : <Section id={section.id} title={section.title} lead={section.body} key={section.id}>
+        {section.steps && <ol className="mic-notes">{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}</ol>}
+        {section.items && <ul className="mic-notes">{section.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></li>)}</ul>}
+        {section.id === 'site-owner' && <a href="/contact/">{ui.contactNav}</a>}
+      </Section>)}
+    </main>
+    <SiteFooter config={config} />
+  </>;
+}

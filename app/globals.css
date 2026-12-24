@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+.mic-header { background: var(--background); }
+.mic-header .ss-header-row { min-height: 64px; }
+.mic-header .ss-brand { color: var(--text); text-decoration: none; font-weight: 700; gap: 8px; }
+.mic-header .ss-brand img { flex: none; }
+.mic-nav, .mic-menu nav { display: flex; gap: 24px; align-items: center; }
+.mic-nav a, .mic-menu a, .mic-footer a { display: inline-flex; min-height: 32px; align-items: center; }
+.mic-nav [aria-current], .mic-menu [aria-current] { font-weight: 700; }
+.mic-menu { display: none; position: relative; }
+.mic-menu summary { padding: 8px 12px; cursor: pointer; }
+.mic-menu nav { position: absolute; z-index: 3; inset-inline-end: 0; min-width: 150px; display: grid; gap: 4px; padding: 12px; background: var(--background); border-radius: var(--radius); box-shadow: 0 8px 24px #29172030; }
+.mic-skip:not(:focus) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.mic-skip:focus { position:absolute; z-index:4; inset:8px auto auto 8px; padding:8px 12px; background:var(--background); }
+.mic-hero .ss-hero-intro { max-inline-size: 75ch; margin-inline: auto; }
+.mic-tool { min-width: 0; display: grid; gap: clamp(14px, 2vw, 24px); }
+.mic-tool select { width:100%; padding-inline-end:36px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23291720' stroke-width='2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:18px; text-overflow:ellipsis; }
+.mic-action { display: grid; justify-items:center; gap:8px; text-align:center; }
+.mic-action .ss-primary { inline-size: min(100%, max(34%, 220px)); min-height: 48px; }
+.mic-wave { display:block; inline-size:100%; block-size:64px; color:var(--accent); }
+.mic-signal, .mic-result { display:grid; gap:8px; overflow-wrap:anywhere; }
+.mic-result { padding: clamp(12px, 2vw, 20px); background:var(--background); border-radius: var(--radius); }
+.mic-result h2 { font-size:1.25rem; }
+.mic-playback { gap: 8px 16px; }
+.mic-playback button, .mic-playback a { min-height: 44px; display:inline-flex; align-items:center; }
+.mic-playback .ss-secondary { padding-inline: 16px; }
+.mic-playback a, .mic-link { text-decoration: underline; text-underline-offset:.2em; }
+.mic-link { color:var(--accent); }
+.mic-link:hover { color:#590d2c; }
+.mic-seek, .mic-progress { display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; font-variant-numeric:tabular-nums; }
+.mic-seek input, .mic-progress progress { flex-basis:100%; min-width:0; width:100%; accent-color:var(--accent); }
+.mic-seek input { min-height: 24px; cursor:pointer; }
+.mic-error { color:var(--bad-ink); }
+.mic-notes { display:grid; gap: 20px; max-width: 75ch; padding-inline-start: 24px; }
+.mic-notes h3 { margin-block-end:4px; }
+.mic-footer { background:var(--surface); }
+.mic-footer nav p { font-weight:700; }
+button:not(:disabled), summary { cursor:pointer; }
+@media (max-width: 600px) {
+  .mic-nav { display:none; }
+  .mic-menu { display:block; }
+  .mic-action .ss-primary { inline-size:100%; }
+}

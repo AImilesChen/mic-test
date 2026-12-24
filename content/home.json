@@ -1,0 +1,136 @@
+{
+  "title": "Mic Test — Free Microphone Check with Playback",
+  "description": "Use this free Mic Test to check your chosen microphone, hear a short recording, and confirm a fix with a fresh take.",
+  "h1": "Mic Test",
+  "heroText": "Use Mic Test to hear what your chosen microphone picks up before you join a call. It’s free and doesn’t require an account.",
+  "ctas": [
+    {
+      "label": "Start mic test",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-test",
+      "title": "Check your chosen microphone",
+      "body": "Once you start, allow microphone access if your browser asks. The device list can reveal more detail after permission is granted, as described in the [web media capture standard](https://w3c.github.io/mediacapture-main/) (read December 24, 2026).",
+      "steps": [
+        {
+          "title": "Confirm the input",
+          "body": "Choose the input device you mean to use, then check the name of the microphone input the page verifies. If the page can’t confirm the name, don’t count the selection by itself as proof."
+        },
+        {
+          "title": "Record a normal sentence",
+          "body": "When the live signal is ready, record your voice for up to ten seconds. Try ‘I’ll share my screen after the update’ at the distance and volume you expect to use on the call."
+        },
+        {
+          "title": "Listen to the take",
+          "body": "Play the clip after recording stops. If you want to keep it, save a copy to your device before leaving the page."
+        }
+      ]
+    },
+    {
+      "id": "troubleshoot",
+      "title": "Fix the current problem",
+      "body": "Start with the symptom you actually see. Changing several settings at once makes it harder to tell which change helped.",
+      "items": [
+        {
+          "title": "Access was blocked",
+          "body": "Check this site’s microphone permissions in your browser. If access is allowed there, look in your device’s privacy settings to see whether the browser itself can use the microphone."
+        },
+        {
+          "title": "No sound comes in",
+          "body": "Check the physical mute button on your headset or mic. If it’s off, look at your system’s sound settings while speaking to see whether the system itself registers your voice."
+        },
+        {
+          "title": "The microphone disappeared",
+          "body": "Reconnect it and look for it in your system sound settings. For a USB microphone that still doesn’t show up, try a different port before attempting another capture."
+        },
+        {
+          "title": "The clip won’t play audibly",
+          "body": "Check where your device sends audio. If the system is sending sound to a headset sitting on your desk, change the output or put the headset on before judging the clip."
+        },
+        {
+          "title": "Confirm the fix",
+          "body": "Make a fresh recording here after the change. Say a different line, such as ‘The slides are ready,’ so you can tell the new take from the old one by ear."
+        }
+      ]
+    },
+    {
+      "id": "listen-for",
+      "title": "Listen for clear words",
+      "body": "A moving meter shows activity. A desk tap can move it without capturing a word you say.",
+      "items": [
+        {
+          "title": "Speech sounds too faint",
+          "body": "If you strain to catch the ends of words, try sitting closer instead of speaking louder. Keep your playback volume steady when you compare takes so a louder output doesn’t mask a weak recording."
+        },
+        {
+          "title": "Room sounds cover speech",
+          "body": "Leave a brief pause in your sentence to hear what comes through between words. If background noise competes with speech, try moving away from the fan or closing the door."
+        },
+        {
+          "title": "Loud syllables sound rough",
+          "body": "If the strongest words sound crunchy, move the mic a little farther away or lower the input gain in system settings. Listen for whether those words become easier to understand."
+        },
+        {
+          "title": "A headset picks up rubbing",
+          "body": "If you hear bursts when you turn your head, check whether the mic or cable brushes your collar. Keep your usual posture when you check again so the test reflects how you’ll speak."
+        }
+      ]
+    },
+    {
+      "id": "test-limits",
+      "title": "What the result covers",
+      "body": "The result applies to this capture, not the whole call. A meeting app may use a different microphone, apply its own sound processing, or deliver choppy audio over a poor connection.",
+      "items": [
+        {
+          "title": "Set the app separately",
+          "body": "After checking a new headset, verify its name in the meeting app before joining. If you need to hear how the app handles your voice, use its own audio check where available."
+        },
+        {
+          "title": "Don’t diagnose from one failure",
+          "body": "An unavailable input is not enough evidence to call a microphone broken. If it works in the system but not here, check whether another app is using it before replacing hardware."
+        }
+      ]
+    },
+    {
+      "id": "capture-and-privacy",
+      "title": "After the recording ends",
+      "body": "The page releases its microphone capture when recording ends. As [MDN’s track stopping guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop) explains (read December 24, 2026), another app or tab can still be using the same microphone.",
+      "items": [
+        {
+          "title": "Where the audio goes",
+          "body": "The recording is processed in your browser, not uploaded. The [privacy policy](/privacy/) explains what lasts after the test and what the site counts."
+        },
+        {
+          "title": "When the page gets stuck",
+          "body": "If the page stalls even though the system detects your microphone, [report the problem](/contact/) with the last status you saw."
+        }
+      ]
+    },
+    {
+      "id": "site-owner",
+      "title": "Who runs the site",
+      "body": "Mic Test is an independent site run by its owner."
+    },
+    {
+      "id": "try-it",
+      "title": "Ready to check your setup?",
+      "body": "[Start mic test on this page](/#tool)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mic Test",
+    "url": "https://site.example/",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  }
+}

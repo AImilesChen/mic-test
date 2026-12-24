@@ -1,0 +1,33 @@
+{
+  "title": "Mic Test Contact",
+  "description": "Report a microphone test problem, suggest an improvement, or ask about your privacy.",
+  "h1": "Contact",
+  "heroText": "Mic Test is an independent site run by its owner. Use the form to write to the owner and leave a reply address if you’d like an answer; there’s no fixed reply time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "topics",
+      "title": "What to include",
+      "body": "Describe the issue in words rather than sharing a recording.",
+      "items": [
+        {
+          "title": "A test didn’t work",
+          "body": "Include your browser, how the microphone connects, and the step where it stopped. Quote any error you saw and say what you expected to happen."
+        },
+        {
+          "title": "A suggestion",
+          "body": "Say what you were trying to check and what would have helped you finish."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you want to access, correct, or delete. If it concerns an earlier message, include the reply address you used. Don’t send passwords or identity documents in the form."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "Other apps and repairs",
+      "body": "For microphone repairs or settings inside your meeting app, contact the device maker or app provider."
+    }
+  ]
+}
