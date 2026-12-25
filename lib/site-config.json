@@ -722,6 +722,11 @@
   "contactEmail": "hello@mictest.top",
   "attribution": false,
   "analyticsTags": {
-    "ga4": "G-FC535W0DQ6"
+    "ga4": "G-FC535W0DQ6",
+    "clarity": "zyix6cmd74",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "mictest.top"
+    }
   }
 }
