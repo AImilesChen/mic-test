@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "how-to-test",
+      "visualLabels": ["Microphone input", "Input device", "Record your voice", "Playback"],
       "title": "Check your microphone before a call",
       "body": "Press Start mic test and allow microphone access if your browser asks. You may see more device names after granting permission, as explained in the [web media capture standard](https://w3c.github.io/mediacapture-main/) (read December 24, 2026).",
       "steps": [
@@ -32,6 +33,7 @@
     },
     {
       "id": "troubleshoot",
+      "visualLabels": ["No sound", "Microphone permissions", "Microphone in use", "Silent playback"],
       "title": "When there’s no signal",
       "body": "First check whether your computer or phone hears you. Open its sound settings, select the input you want and watch the input level while speaking. That tells you where to look next.",
       "items": [
@@ -55,6 +57,7 @@
     },
     {
       "id": "listen-for",
+      "visualLabels": ["Listen for", "Quiet speech", "Loud words", "Background noise"],
       "title": "What to listen for",
       "body": "A moving signal tells you the browser is picking up sound. Playback tells you whether your words are easy to follow. Keep the listening volume fixed and change just one part of your setup between takes.",
       "items": [
@@ -74,6 +77,7 @@
     },
     {
       "id": "test-limits",
+      "visualLabels": ["Where to retest", "Meeting app", "Voice memo"],
       "title": "What the test can confirm",
       "body": "You hear what this browser captured at this moment. A meeting app can choose another microphone, filter out background sound or cut out on a poor connection.",
       "items": [
@@ -89,6 +93,7 @@
     },
     {
       "id": "capture-and-privacy",
+      "visualLabels": ["Microphone track", "Recording ends", "Another app can still use the mic"],
       "title": "After recording stops",
       "body": "Mic Test releases its microphone track when the recording ends. The device light may stay on if another tab or app still uses the mic, as [MDN’s track stopping guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop) explains (read December 24, 2026).",
       "items": [

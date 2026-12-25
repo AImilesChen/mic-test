@@ -245,7 +245,7 @@
         },
         {
           "type": "hero",
-          "variant": "仅工具标题"
+          "variant": "Tool title only"
         },
         {
           "type": "tool",
@@ -456,7 +456,7 @@
           },
           {
             "type": "hero",
-            "variant": "仅工具标题"
+            "variant": "Tool title only"
           },
           {
             "type": "tool",

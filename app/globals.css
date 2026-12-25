@@ -96,3 +96,22 @@ button:not(:disabled), summary { cursor:pointer; }
 .mic-message button:hover{filter:brightness(.86)}.mic-message button:active{filter:brightness(.7)}.mic-message button:disabled{opacity:.6}
 .mic-back,.mic-index a{display:inline-block;text-decoration:underline;text-underline-offset:4px;min-height:28px}
 main p a, main .ss-lead a { text-decoration: underline; text-underline-offset: .16em; }
+
+main :is(p, li) { text-wrap: pretty; }
+main :is(h1, h2, h3, .ss-lead, .ss-hero-intro > p) { text-wrap: balance; }
+
+.mic-guide-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-related);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mic-guide-labels > li {
+  flex: 1 1 auto;
+  padding: var(--ss-related);
+  border-block-start: 2px solid var(--accent);
+  background: var(--surface-alt);
+  font-weight: 600;
+}

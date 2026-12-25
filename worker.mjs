@@ -274,6 +274,7 @@ async function inbox(request, env) {
     for (const [k,v] of Object.entries(data.props || {})) {
       if (/^(retry|probe|site_version_id|utm_source|utm_medium|utm_campaign|utm_content|operation|capability|tool|tool_id|reason|error|duration_ms|moment|where|step|result|format|variant|experiment|offer|product|source|device|mode|language|referrer_host)$/.test(k) && ['string','number','boolean'].includes(typeof v) && String(v).length <= 120 && !/[?@]/.test(String(v))) props[k] = v;
     }
+    if (name === 'page_view' && data.props?.entrance === true) props.entrance = true;
     if (request.headers.get('x-shipsite-probe') === '1' || request.headers.has('x-shipsite-qa-visit')) props.probe=1;
     await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id,name,String(path || '/').split(/[?#]/)[0].slice(0,120),JSON.stringify(props),now,'').run();
   } else {
