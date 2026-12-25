@@ -718,5 +718,8 @@
       ]
     }
   ],
-  "footerNote": "Independent of microphone makers and meeting apps."
+  "footerNote": "Independent of microphone makers and meeting apps.",
+  "analyticsTags": {
+    "ga4": "G-FC535W0DQ6"
+  }
 }
