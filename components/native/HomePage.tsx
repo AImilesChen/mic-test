@@ -17,10 +17,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       </Fragment> : <Section id={section.id} title={section.title} lead={section.body} key={section.id}>
         {section.visualLabels && <figure className="ss-figure mic-guide">
           <ol className="mic-guide-labels" role="list">
-            {section.visualLabels.map(label => <li key={label}>{label}</li>)}
+            {section.visualLabels.map((label, index) => <li key={label}>
+              {index > 0 && <span aria-hidden="true">{['how-to-test', 'capture-and-privacy'].includes(section.id) ? '→' : '•'} </span>}{label}
+            </li>)}
           </ol>
         </figure>}
-        {section.steps && <ol className="mic-notes">{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}</ol>}
+        {section.steps && <ol className="mic-notes ss-switcher" role="list">{section.steps.map((step, index) => <li key={step.title} className="ss-point">
+          <h3>{index + 1}. {step.title}</h3><p>{inline(step.body)}</p>
+        </li>)}</ol>}
         {section.items && <ul className="mic-notes">{section.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></li>)}</ul>}
         {section.id === 'site-owner' && <a href="/contact/">{ui.contactNav}</a>}
       </Section>)}

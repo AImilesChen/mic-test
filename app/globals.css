@@ -78,6 +78,7 @@
 .mic-seek input { min-height: 24px; cursor:pointer; }
 .mic-error { color:var(--bad-ink); }
 .mic-notes { display:grid; gap: 20px; max-width: 75ch; padding-inline-start: 24px; }
+.mic-notes.ss-switcher { display: flex; max-inline-size: none; padding-inline-start: 0; }
 .mic-notes h3 { margin-block-end:4px; }
 .mic-footer { background:var(--surface); }
 .mic-footer nav p { font-weight:700; }
@@ -87,7 +88,7 @@ button:not(:disabled), summary { cursor:pointer; }
   .mic-menu { display:block; }
   .mic-action .ss-primary { inline-size:100%; }
 }
-.mic-index,.mic-message,.mic-message label {display:grid;gap:8px}
+.mic-message,.mic-message label {display:grid;gap:8px}
 .mic-message {gap:16px;min-width:0}
 .mic-message :is(input,textarea){width:100%;min-width:0;background:var(--background);color:inherit;border:2px solid currentColor;border-radius:8px;padding:12px;font:inherit}
 .mic-message :is(input,textarea):hover{border-color:var(--accent)}
