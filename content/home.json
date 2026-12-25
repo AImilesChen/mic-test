@@ -27,6 +27,10 @@
         {
           "title": "Play it back",
           "body": "Listen once at your usual volume. Move the playback slider back to any word you missed. To keep the recording, download the WAV file before clearing the take or leaving the page."
+        },
+        {
+          "title": "Example: Compare your Bluetooth headset with a backup mic",
+          "body": "Confirm your Bluetooth headset is the active input and record ‘I’ll share my screen after the update.’ Listen before clearing the take. Switch to your backup mic, confirm it’s the active input, and repeat the sentence from a similar distance from the mic and at the same speaking volume. Listen through the same output device at the same playback volume. A moving input meter shows sound is coming in, not that the words are intelligible. If only one take is unclear, use the clearer mic for the call. If neither take is audible despite input activity, check the playback volume and output device."
         }
       ]
     },
