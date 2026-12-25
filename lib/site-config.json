@@ -719,6 +719,8 @@
     }
   ],
   "footerNote": "Independent of microphone makers and meeting apps.",
+  "contactEmail": "hello@mictest.top",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-FC535W0DQ6"
   }
