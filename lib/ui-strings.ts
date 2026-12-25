@@ -58,6 +58,7 @@ const primary = {
   micUnavailable: "Your microphone couldn’t be opened. Check the connection or close another app using it, then try again.",
   micUnsupported: "This browser cannot record here. Open Mic Test in an up-to-date browser over HTTPS.",
   micEnded: "The microphone disconnected. Reconnect it and start the test again.",
+  micNoSamples: "No microphone samples arrived. Check your input and try again.",
   micLoadFailed: "The recording engine couldn’t load. Check your connection and try again.",
   recordFailed: "The recording couldn’t be prepared. Try recording again.",
   playFailed: "Playback couldn’t start. Try Play again or save the recording to listen locally.",

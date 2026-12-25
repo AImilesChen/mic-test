@@ -1,6 +1,7 @@
 /** Encode only the recorded mono microphone samples; do not pad silence. */
 export function encodeMicWav(chunks: Float32Array[], rate: number) {
   const count = chunks.reduce((n, chunk) => n + chunk.length, 0);
+  if (!count) throw new Error('No microphone samples captured');
   const buffer = new ArrayBuffer(44 + count * 2);
   const view = new DataView(buffer);
   const tag = (offset: number, value: string) => [...value].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));

@@ -6,9 +6,23 @@ import { encodeMicWav } from '@/lib/mic-audio';
 import { formatMessage, type uiStringsFor } from '@/lib/ui-strings';
 
 type Phase = 'idle' | 'permission' | 'ready' | 'recording' | 'finalizing' | 'success' | 'error';
-type Live = { stream: MediaStream; context: AudioContext; source: MediaStreamAudioSourceNode; meter: AnalyserNode };
+type Live = { stream: MediaStream; context: AudioContext; source: MediaStreamAudioSourceNode; meter: AnalyserNode; worklet: Promise<boolean> };
+type Capture = {
+  chunks: Float32Array[]; length: number; stop: boolean; timer: number;
+  flush?: () => void; dispose?: () => void;
+};
 type Take = { url: string; name: string; seconds: number; peaks: number[] };
 const limit = 10;
+const startupTimeout = 2000;
+const drainTimeout = startupTimeout + 1500;
+
+function readyWithin(start: () => Promise<void>) {
+  return new Promise<boolean>(resolve => {
+    const timer = window.setTimeout(() => resolve(false), startupTimeout);
+    void Promise.resolve().then(start).then(() => resolve(true), () => resolve(false))
+      .finally(() => clearTimeout(timer));
+  });
+}
 
 async function listInputs() {
   try {
@@ -43,7 +57,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
   const request = useRef(0);
   const cancelSetup = useRef<(() => void) | null>(null);
   const frame = useRef(0);
-  const capture = useRef<{ node: AudioWorkletNode; chunks: Float32Array[]; length: number; stop: boolean; timer: number } | null>(null);
+  const capture = useRef<Capture | null>(null);
   const ownedUrl = useRef('');
 
   function release() {
@@ -52,7 +66,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     cancelAnimationFrame(frame.current);
     const job = capture.current;
     capture.current = null;
-    if (job) { clearTimeout(job.timer); job.node.port.onmessage = null; job.node.port.close(); job.node.onprocessorerror = null; job.node.disconnect(); }
+    if (job) { clearTimeout(job.timer); job.dispose?.(); }
     const input = live.current;
     live.current = null;
     if (!input) return;
@@ -78,7 +92,6 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     setError(undefined);
     setPhase('permission');
     let stream: MediaStream | undefined;
-    let stage = 'permission';
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) { fail('unsupported', ui.micUnsupported); return; }
       const context = new AudioContext();
@@ -86,7 +99,9 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         stream?.getTracks().forEach(t => t.stop());
         void context.close().catch(() => {});
       };
-      const resumed = context.resume().then(() => true, () => false);
+      // Request resume in the click gesture, not after the permission prompt.
+      const resume = context.resume();
+      const resumed = readyWithin(() => resume);
       const open = (deviceId: string) => navigator.mediaDevices.getUserMedia({
         audio: deviceId === 'default' ? true : { deviceId: { exact: deviceId } }
       });
@@ -104,20 +119,19 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         stream.getTracks().forEach(t => t.stop());
         return;
       }
-      stage = 'capture_load';
-      if (!context.audioWorklet) { fail('unsupported', ui.micUnsupported); return; }
-      await context.audioWorklet.addModule('/mic/capture.js');
+      if (!await resumed) {
+        if (ticket === request.current) fail('input_unavailable', ui.micUnavailable);
+        return;
+      }
       if (ticket !== request.current) return;
-      const running = await resumed;
-      if (ticket !== request.current) return;
-      if (!running) { fail('capture_load', ui.micLoadFailed); return; }
       const track = stream.getAudioTracks()[0];
       if (!track || track.readyState !== 'live') { fail('disconnected', ui.micEnded); return; }
       const source = context.createMediaStreamSource(stream);
       const meter = context.createAnalyser();
       meter.fftSize = 1024;
       source.connect(meter);
-      const input = { stream, context, source, meter };
+      const worklet = readyWithin(() => context.audioWorklet.addModule('/mic/capture.js'));
+      const input = { stream, context, source, meter, worklet };
       cancelSetup.current = null;
       live.current = input;
       setName(track.label || ui.defaultMic);
@@ -160,8 +174,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     } catch (err) {
       if (ticket !== request.current) return;
       const reason = err instanceof Error ? err.name : '';
-      if (stage === 'capture_load') fail(stage, ui.micLoadFailed);
-      else if (reason === 'NotAllowedError' || reason === 'SecurityError') fail('permission_denied', ui.micBlocked);
+      if (reason === 'NotAllowedError' || reason === 'SecurityError') fail('permission_denied', ui.micBlocked);
       else if (reason === 'NotFoundError' || reason === 'OverconstrainedError') fail('no_device', id === 'default' ? ui.micMissing : ui.micSelectedMissing);
       else fail('input_unavailable', id === 'default' ? ui.micUnavailable : ui.micSelectedMissing);
     } finally {
@@ -169,48 +182,98 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     }
   }
 
-  function record() {
+  async function record() {
     const input = live.current;
-    if (!input) return;
-    try {
-      const node = new AudioWorkletNode(input.context, 'mic-capture', { channelCount: 1, channelCountMode: 'explicit' });
-      const mute = input.context.createGain();
+    if (!input || capture.current) return;
+    const { context, source } = input;
+    const job: Capture = { chunks: [], length: 0, stop: false, timer: 0 };
+    capture.current = job;
+    const max = Math.round(context.sampleRate * limit);
+    const active = () => capture.current === job;
+    const abort = (code: string, text: string) => {
+      if (!active()) return;
+      release();
+      fail(code, text);
+    };
+    function finish() {
+      if (!active()) return;
+      if (!job.length) { abort('no_samples', ui.micNoSamples); return; }
+      release();
+      try {
+        const { blob, seconds, peaks } = encodeMicWav(job.chunks, context.sampleRate);
+        const url = URL.createObjectURL(blob);
+        if (ownedUrl.current) URL.revokeObjectURL(ownedUrl.current);
+        ownedUrl.current = url;
+        setTake({ url, name, seconds, peaks });
+        setPlaying(false);
+        setPosition(0);
+        setPlayError(false);
+        setPhase('success');
+      } catch { fail('record_failed', ui.recordFailed); }
+    }
+    function append(data: Float32Array) {
+      if (!active()) return;
+      const buffer = data.subarray(0, max - job.length);
+      if (!buffer.length) return;
+      job.chunks.push(buffer);
+      job.length += buffer.length;
+      setElapsed(job.length / context.sampleRate);
+      if (job.length >= max) finish();
+    }
+    function attach(node: AudioNode, dispose: () => void) {
+      const mute = context.createGain();
       mute.gain.value = 0;
-      const job = { node, chunks: [] as Float32Array[], length: 0, stop: false, timer: 0 };
-      capture.current = job;
-      const max = Math.round(input.context.sampleRate * limit);
-      function finish() {
-        if (capture.current !== job || !input) return;
-        try {
-          const { blob, seconds, peaks } = encodeMicWav(job.chunks, input.context.sampleRate);
-          const url = URL.createObjectURL(blob);
-          if (ownedUrl.current) URL.revokeObjectURL(ownedUrl.current);
-          ownedUrl.current = url;
-          setTake({ url, name, seconds, peaks });
-          setPlaying(false);
-          setPosition(0);
-          setPlayError(false);
-          setPhase('success');
-        } catch { fail('record_failed', ui.recordFailed); }
-        finally { release(); }
-      }
-      node.port.onmessage = ({ data }) => {
-        if (capture.current !== job) return;
-        if (data === 'flushed') { finish(); return; }
-        if (!(data instanceof Float32Array)) return;
-        const buffer = data.subarray(0, max - job.length);
-        if (buffer.length) { job.chunks.push(buffer); job.length += buffer.length; }
-        setElapsed(job.length / input.context.sampleRate);
-        if (job.length >= max) finish();
+      let connected = false;
+      job.dispose = () => {
+        dispose();
+        if (connected) source.disconnect(node);
+        node.disconnect();
+        mute.disconnect();
       };
-      node.onprocessorerror = () => { if (capture.current === job) { release(); fail('record_failed', ui.recordFailed); } };
-      job.timer = window.setTimeout(() => { if (capture.current === job) { release(); fail('record_failed', ui.recordFailed); } }, 14000);
-      input.source.connect(node);
-      node.connect(mute).connect(input.context.destination);
-      setElapsed(0);
-      setError(undefined);
-      setPhase('recording');
-    } catch { release(); fail('record_failed', ui.recordFailed); }
+      node.connect(mute).connect(context.destination);
+      source.connect(node);
+      connected = true;
+    }
+    function detach() {
+      job.dispose?.();
+      job.dispose = undefined;
+      job.flush = undefined;
+    }
+    job.timer = window.setTimeout(() => abort(job.length ? 'record_failed' : 'no_samples', job.length ? ui.recordFailed : ui.micNoSamples), 14000);
+    setElapsed(0);
+    setError(undefined);
+    setPhase('recording');
+    const workletReady = await input.worklet;
+    if (!active()) return;
+    if (workletReady) {
+      try {
+        const node = new AudioWorkletNode(context, 'mic-capture', { channelCount: 1, channelCountMode: 'explicit' });
+        const dispose = () => { node.port.onmessage = null; node.port.close(); node.onprocessorerror = null; };
+        job.dispose = dispose;
+        node.port.onmessage = ({ data }) => {
+          if (!active()) return;
+          if (data === 'flushed') finish();
+          else if (data instanceof Float32Array) append(data);
+        };
+        node.onprocessorerror = () => abort('record_failed', ui.recordFailed);
+        attach(node, dispose);
+        job.flush = () => node.port.postMessage('flush');
+        if (job.stop) job.flush();
+        return;
+      } catch { detach(); }
+    }
+    try {
+      // Compatibility path: copy only frames delivered by the live input graph.
+      const node = context.createScriptProcessor(1024, 1, 1);
+      node.onaudioprocess = ({ inputBuffer }) => {
+        if (!active() || !input.stream.getAudioTracks().some(track => track.readyState === 'live')) return;
+        append(inputBuffer.getChannelData(0).slice());
+        if (job.stop && job.length) finish();
+      };
+      attach(node, () => { node.onaudioprocess = null; });
+      job.flush = () => { if (job.length) finish(); };
+      if (job.stop) job.flush();
+    } catch { abort('capture_load', ui.micLoadFailed); }
   }
 
   function stop() {
@@ -218,7 +281,15 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
     if (!job || job.stop) return;
     job.stop = true;
     setPhase('finalizing');
-    job.node.port.postMessage('flush');
+    clearTimeout(job.timer);
+    job.timer = window.setTimeout(() => {
+      if (capture.current !== job) return;
+      release();
+      if (job.length) fail('record_failed', ui.recordFailed);
+      else fail('no_samples', ui.micNoSamples);
+    }, drainTimeout);
+    try { job.flush?.(); }
+    catch { release(); fail('record_failed', ui.recordFailed); }
   }
 
   function clear() {
@@ -277,7 +348,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         {pending && <p role="status">{ui.waitingMic}</p>}
         <PrimaryAction data-tool-primary data-cta="primary" aria-busy={phase === 'finalizing' || undefined} disabled={phase === 'finalizing'} onClick={() => {
           if (pending) { request.current++; release(); setPhase(take ? 'success' : 'idle'); }
-          else if (phase === 'ready') record();
+          else if (phase === 'ready') void record().catch(() => { release(); fail('record_failed', ui.recordFailed); });
           else if (phase === 'recording') stop();
           else if (phase !== 'finalizing') void connect(selected);
         }}>{action}</PrimaryAction>

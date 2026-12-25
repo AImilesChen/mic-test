@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-25 · On immediate mic Stop, keep the input graph alive briefly for its first real buffer; accept silent PCM, never an empty WAV or fabricated samples. — why: Chromium reproduced a 44-byte header-only WAV before the fix; both capture engines now return actual frames or a visible capture error. (from run_1d690e2f-e1b)
 - 2026-12-24 · Manual mic stop requires the capture worklet to send 'flushed' after the last samples even when its buffer is empty. — why: MicTool waits for that acknowledgement to finish a take; sending only audio chunks left short recordings to time out. (from run_3cc071db-323)
