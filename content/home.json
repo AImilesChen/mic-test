@@ -89,12 +89,12 @@
     },
     {
       "id": "capture-and-privacy",
-      "title": "After recording stops",
-      "body": "Mic Test releases its microphone track when the recording ends. The device light may stay on if another tab or app still uses the mic, as [MDN’s track stopping guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop) explains (read December 24, 2026).",
+      "title": "Does this mic test upload your recording?",
+      "body": "No. Your browser processes the clip without uploading it. Mic Test asks for microphone access only when you [start a test](/#tool). You can play the clip back in your browser or choose to download it. The site keeps aggregate usage counts separate from the audio; see the [privacy policy](/privacy/).",
       "items": [
         {
-          "title": "Your recording stays local",
-          "body": "Your browser processes the clip without uploading it. The [privacy policy](/privacy/) describes what the site counts and what remains after a test."
+          "title": "After recording stops",
+          "body": "Mic Test releases its microphone track when the recording ends. The device light may stay on if another tab or app still uses the mic, as [MDN’s track stopping guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop) explains (read December 24, 2026)."
         },
         {
           "title": "If the page stops responding",
