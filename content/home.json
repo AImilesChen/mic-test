@@ -63,7 +63,7 @@
       "items": [
         {
           "title": "Quiet or distant speech",
-          "body": "Move closer and repeat the sentence at the same volume. If your voice becomes clearer while the room sounds quieter, try that distance on the call before turning up the input gain."
+          "body": "In a shared space, record a sentence at your usual call volume. Mic Test keeps only the latest clip, so listen to the first take before recording again. Repeat the same sentence at the same volume, changing only your distance from the same microphone. Play back the second take and compare: which sounds clearer? If closer sounds clearer, try that distance before turning up the input gain."
         },
         {
           "title": "Rough edges on loud words",
