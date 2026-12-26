@@ -9,7 +9,7 @@ export default function TermsPage({content,config}:NativeRouteProps){
  <Section level={1} title={content.h1} lead={content.heroText}><a className="mic-back" href="/">{ui.returnMic}</a><nav className="mic-index ss-cluster">{content.sections.map(s=><a key={s.id} href={"#"+s.id}>{s.title}</a>)}</nav></Section>
  {content.sections.map(s=><Section key={s.id} id={s.id} title={s.title}>
  <div className="ss-prose">
- <p>{inline(s.body)}</p>
+ <p className="max-w-lg">{inline(s.body)}</p>
  {s.id === 'warranty-boundary' && <div className="ss-scroll">
    <table className="data-table">
      <caption><strong>Before relying on a result</strong></caption>
