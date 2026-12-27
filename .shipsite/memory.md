@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-24 · 初始试音按钮必须可用；只有请求权限后才进入等待态，允许取消并释放迟到授权创建的轨道。 — why: 启动就是触发授权的操作，不能把它误当成录音未就绪而禁用。 (from run_da252d9f-886-design)
 
 ## Open issues
+- 2026-12-27 · D01 mic release QA failed in browser setup at page.evaluateHandle with missing __name; do not add a site shim or change capture to mask it. — why: The static worklet has no helper reference, both engines passed actual record/play/retest with the test-only browser fixture, and platform QA needs to inspect the unavailable serialized release callback. (from run_a6d7d470-b1f)
 - 2026-12-26 · QA keeps finding: route-1:jtbd-e2e-failed:mic-capture:mic-capture:sample:record-and-retest:acceptance_failed:mic-capture:record-and-retest: "#tool" data-state="error" — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_8ea08558-d56-infra-qa)
 
 ## Lessons
