@@ -25,7 +25,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {section.steps && <ol className="mic-notes ss-switcher" role="list">{section.steps.map((step, index) => <li key={step.title} className="ss-point">
           <h3>{index + 1}. {step.title}</h3><p>{inline(step.body)}</p>
         </li>)}</ol>}
-        {section.items && <ul className="mic-notes">{section.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></li>)}</ul>}
+        {section.items && <ul className="mic-notes ss-switcher ss-grid">{section.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></li>)}</ul>}
         {section.id === 'site-owner' && <a href="/contact/">{ui.contactNav}</a>}
       </Section>)}
     </main>
