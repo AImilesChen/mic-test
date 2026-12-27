@@ -100,8 +100,9 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         void context.close().catch(() => {});
       };
       // Request resume in the click gesture, not after the permission prompt.
-      const resume = context.resume();
-      const resumed = readyWithin(() => resume);
+      // The permission prompt may outlast the audio startup deadline. Keep
+      // the gesture-time resume handled, but only time it once input exists.
+      const resume = context.resume().then(() => true, () => false);
       const open = (deviceId: string) => navigator.mediaDevices.getUserMedia({
         audio: deviceId === 'default' ? true : { deviceId: { exact: deviceId } }
       });
@@ -119,7 +120,9 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
         stream.getTracks().forEach(t => t.stop());
         return;
       }
-      if (!await resumed) {
+      if (!await readyWithin(async () => {
+        if (!await resume) throw new Error('Audio context could not resume');
+      })) {
         if (ticket === request.current) fail('input_unavailable', ui.micUnavailable);
         return;
       }
