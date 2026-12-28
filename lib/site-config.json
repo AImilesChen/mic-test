@@ -6,415 +6,225 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Mic Test — Free Microphone Check with Playback",
-    "description": "Run a free mic test before a call. Choose your microphone, check its live signal, and listen to a short recording.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Mic Test",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "6627fec72ea4cdfdec4d0ba3400cf4ae4c268ea15372099e60b7df0450185776",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:19f4e6903959560c707184524005736b380b210a4cbfd9f67055001e21fd47ee",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Mic Test | Privacy Policy",
-    "description": "Read about microphone permissions, recordings, usage counts, and privacy requests.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "607240bb0989a05f8b7482a9e1775bb0dff718a96c1df90744896635140e5b41",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c0315ba1d1f9366943e106e0676bfc0b85f241963809d804466a6a7df83090a2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Mic Test | Contact",
-    "description": "Send a technical question, suggestion, or privacy request to the site owner.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8f005274e17a7f4bf08d0690d184c8c61600275d39ea13648f633ddf242ac1b8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:005b596c45ab248e11a666265fdc49dadea3f769182ed351f776f2235c71f548",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Mic Test | Terms of Use",
-    "description": "Read the rules for using the recorder, what a test result means, and the site’s limits of responsibility.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "20ca20b6050b74ef0fb4b33b013f125d34e95c051ea1f206a4c8815f69f71751",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e494a10c95a38e2b1e81f2998d1a363cf7c6e4361783bd4a407f4925beb18fe5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Mic Test Cookie Policy",
-    "description": "See how Mic Test counts page views and clicks without analytics cookies, and how browser privacy signals affect those counts.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fa2fb1a28953318dc3fed4c5ade1af88c8ea2b6ab2f767f1e57bc6e88283ea68",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:324a7ac1def5edab2da04d118f129b263d49ac68f95c18c22c3b950e5450cf62",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Mic Test — Free Microphone Check with Playback",
+      "description": "Run a free mic test before a call. Choose your microphone, check its live signal, and listen to a short recording.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Mic Test",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6627fec72ea4cdfdec4d0ba3400cf4ae4c268ea15372099e60b7df0450185776",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:19f4e6903959560c707184524005736b380b210a4cbfd9f67055001e21fd47ee",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Mic Test | Privacy Policy",
+      "description": "Read about microphone permissions, recordings, usage counts, and privacy requests.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "607240bb0989a05f8b7482a9e1775bb0dff718a96c1df90744896635140e5b41",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c0315ba1d1f9366943e106e0676bfc0b85f241963809d804466a6a7df83090a2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Mic Test | Contact",
+      "description": "Send a technical question, suggestion, or privacy request to the site owner.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8f005274e17a7f4bf08d0690d184c8c61600275d39ea13648f633ddf242ac1b8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:005b596c45ab248e11a666265fdc49dadea3f769182ed351f776f2235c71f548",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Mic Test | Terms of Use",
+      "description": "Read the rules for using the recorder, what a test result means, and the site’s limits of responsibility.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "20ca20b6050b74ef0fb4b33b013f125d34e95c051ea1f206a4c8815f69f71751",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e494a10c95a38e2b1e81f2998d1a363cf7c6e4361783bd4a407f4925beb18fe5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Mic Test Cookie Policy",
+      "description": "See how Mic Test counts page views and clicks without analytics cookies, and how browser privacy signals affect those counts.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fa2fb1a28953318dc3fed4c5ade1af88c8ea2b6ab2f767f1e57bc6e88283ea68",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:324a7ac1def5edab2da04d118f129b263d49ac68f95c18c22c3b950e5450cf62",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "Mic Test",
-    "href": "/"
-  }
-],
+    {
+      "label": "Mic Test",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#c4e4dd",
-  "surface": "#e8f5f2",
-  "text": "#142d2b",
-  "accent": "#126459",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.36,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 75,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#c4e4dd",
     "surface": "#e8f5f2",
     "text": "#142d2b",
     "accent": "#126459",
-    "secondary": "#486561",
-    "gradient": {
-      "angle": 195,
-      "from": "#afd5cd",
-      "to": "#8fbeb5"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.36,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 75,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#c4e4dd",
+      "surface": "#e8f5f2",
+      "text": "#142d2b",
+      "accent": "#126459",
+      "secondary": "#486561",
+      "gradient": {
+        "angle": 195,
+        "from": "#afd5cd",
+        "to": "#8fbeb5"
+      },
+      "font": "'Onest', sans-serif",
+      "headingFont": "'DM Sans', sans-serif"
     },
-    "font": "'Onest', sans-serif",
-    "headingFont": "'DM Sans', sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.15,
-      "section": 1
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.15,
+        "section": 1
+      },
+      "textureOpacity": 0
     },
-    "textureOpacity": 0
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Is this the mic you meant?",
+      "lede": "Hear what your chosen microphone picks up before you join a call."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Is this the mic you meant?",
-    "lede": "Hear what your chosen microphone picks up before you join a call."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero",
-        "variant": "仅紧凑标题，与工具共同组成首块"
-      },
-      {
-        "type": "tool",
-        "variant": "实时电平带交棒给同面实录振幅",
-        "capability": "mic-capture"
-      },
-      {
-        "type": "steps",
-        "source": "how-to-test"
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "prose",
-            "source": "troubleshoot",
-            "span": 7
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "listen"
-              },
-              {
-                "type": "media",
-                "source": "listen"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "source": "test-limits"
-          },
-          {
-            "type": "prose",
-            "source": "after-test"
-          },
-          {
-            "type": "prose",
-            "source": "operator"
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "source": "try-again"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "permissions"
-        },
-        {
-          "type": "prose",
-          "source": "recordings"
-        },
-        {
-          "type": "prose",
-          "source": "counts"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "站点联系表单 data-shipsite-contact 与提交状态",
-          "source": "message"
-        },
-        {
-          "type": "prose",
-          "source": "outside"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "results"
-        },
-        {
-          "type": "prose",
-          "source": "access"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "browser-settings"
-        },
-        {
-          "type": "prose",
-          "source": "policy-changes"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -485,189 +295,404 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "permissions"
+          },
+          {
+            "type": "prose",
+            "source": "recordings"
+          },
+          {
+            "type": "prose",
+            "source": "counts"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "站点联系表单 data-shipsite-contact 与提交状态",
+            "source": "message"
+          },
+          {
+            "type": "prose",
+            "source": "outside"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "access"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "browser-settings"
+          },
+          {
+            "type": "prose",
+            "source": "policy-changes"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "仅紧凑标题，与工具共同组成首块"
+          },
+          {
+            "type": "tool",
+            "variant": "实时电平带交棒给同面实录振幅",
+            "capability": "mic-capture"
+          },
+          {
+            "type": "steps",
+            "source": "how-to-test"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "troubleshoot",
+                "span": 7
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "listen"
+                  },
+                  {
+                    "type": "media",
+                    "source": "listen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "test-limits"
+              },
+              {
+                "type": "prose",
+                "source": "after-test"
+              },
+              {
+                "type": "prose",
+                "source": "operator"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "try-again"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "mic-capture",
-    "title": "Mic Test",
-    "jtbd": "Capture a short recording from the visitor's chosen microphone, show its live level, and let the visitor stop, play, download, clear, or repeat the test in their browser.",
-    "inputs": [
-      {
-        "id": "microphone",
-        "kind": "select",
-        "label": "Microphone",
-        "required": true,
-        "options": [
-          {
-            "value": "default",
-            "label": "System default"
-          }
-        ]
-      }
+    {
+      "id": "mic-capture",
+      "title": "Mic Test",
+      "jtbd": "Capture a short recording from the visitor's chosen microphone, show its live level, and let the visitor stop, play, download, clear, or repeat the test in their browser.",
+      "inputs": [
+        {
+          "id": "microphone",
+          "kind": "select",
+          "label": "Microphone",
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": "System default"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Your recording",
+        "description": "显示实时电平、活动输入和十秒以内的本机 WAV。真实麦克风或浏览器测试专用虚拟输入预授权；工具根节点 #tool 的 data-state 为 idle、recording、success 或 error，录制时显示 [data-live-level]，播放按钮有 Play 和 Pause 两态。同一片段可保存、清除或重新录制。"
+      },
+      "acceptance": [
+        {
+          "id": "record-and-retest",
+          "given": {
+            "microphone": "default"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Start test"
+            },
+            {
+              "do": "click",
+              "target": "Record"
+            },
+            {
+              "do": "wait-for",
+              "target": "#tool",
+              "attr": "data-state",
+              "value": "recording",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-live-level]",
+              "min": 1
+            },
+            {
+              "do": "wait",
+              "ms": 2200
+            },
+            {
+              "do": "click",
+              "target": "Stop recording"
+            },
+            {
+              "do": "wait-for",
+              "target": "#tool",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Download recording",
+              "type": "wav",
+              "minSeconds": 1
+            },
+            {
+              "do": "click",
+              "target": "Clear recording"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-tool-output]",
+              "min": 0,
+              "max": 0
+            },
+            {
+              "do": "click",
+              "target": "Start test"
+            },
+            {
+              "do": "click",
+              "target": "Record"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "click",
+              "target": "Stop recording"
+            },
+            {
+              "do": "wait-for",
+              "target": "#tool",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-tool-output]",
+              "min": 1
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "原生浏览器采集、内存编码与本机保存，不发送音频、设备名称或标识；站点统计另行披露且仅允许无标识枚举。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Capture a short recording from the visitor's chosen microphone, show its live level, and let the visitor stop, play, download, clear, or repeat the test in their browser."
     ],
-    "output": {
-      "label": "Your recording",
-      "description": "显示实时电平、活动输入和十秒以内的本机 WAV。真实麦克风或浏览器测试专用虚拟输入预授权；工具根节点 #tool 的 data-state 为 idle、recording、success 或 error，录制时显示 [data-live-level]，播放按钮有 Play 和 Pause 两态。同一片段可保存、清除或重新录制。"
-    },
-    "acceptance": [
-      {
-        "id": "record-and-retest",
-        "given": {
-          "microphone": "default"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Start test"
-          },
-          {
-            "do": "click",
-            "target": "Record"
-          },
-          {
-            "do": "wait-for",
-            "target": "#tool",
-            "attr": "data-state",
-            "value": "recording",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-live-level]",
-            "min": 1
-          },
-          {
-            "do": "wait",
-            "ms": 2200
-          },
-          {
-            "do": "click",
-            "target": "Stop recording"
-          },
-          {
-            "do": "wait-for",
-            "target": "#tool",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "download",
-            "target": "Download recording",
-            "type": "wav",
-            "minSeconds": 1
-          },
-          {
-            "do": "click",
-            "target": "Clear recording"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-tool-output]",
-            "min": 0,
-            "max": 0
-          },
-          {
-            "do": "click",
-            "target": "Start test"
-          },
-          {
-            "do": "click",
-            "target": "Record"
-          },
-          {
-            "do": "wait",
-            "ms": 1200
-          },
-          {
-            "do": "click",
-            "target": "Stop recording"
-          },
-          {
-            "do": "wait-for",
-            "target": "#tool",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-tool-output]",
-            "min": 1
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "原生浏览器采集、内存编码与本机保存，不发送音频、设备名称或标识；站点统计另行披露且仅允许无标识枚举。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Capture a short recording from the visitor's chosen microphone, show its live level, and let the visitor stop, play, download, clear, or repeat the test in their browser."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "3902954ffc1e52062c49dac36b57ddeea123d00b77533cdc25ec506db19626b8",
   "assetPlan": [],
   "recipeCss": ":root{--background:#c4e4dd;--surface:#e8f5f2;--surface-alt:#d5eee8;--text:#142d2b;--accent:#126459;--on-accent:#fff;--line:#486561;--radius:10px}body{background:var(--background);color:var(--text);font-family:Onest,sans-serif;line-height:1.6}h1,h2,h3{font-family:'DM Sans',sans-serif;text-wrap:balance}p{text-wrap:pretty}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius)}.ss-primary:hover,.ss-primary[data-playback][data-playing=true]{background:#0c534a}.ss-primary:active,.ss-primary[data-playback][data-playing=true]:hover{background:#073b35}.ss-primary[data-playback][data-playing=true]:active{background:#142d2b}.ss-primary:disabled,.ss-primary[aria-disabled=true]{background:#a0c7bf;color:var(--text)}.ss-secondary,select,input,textarea{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius)}select,progress{appearance:none}progress{background:var(--surface-alt);border:2px solid var(--line);border-radius:var(--radius);color:var(--accent)}progress::-webkit-progress-bar{background:var(--surface-alt)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.ss-secondary:hover,select:hover,input:hover,textarea:hover{background:#d5eee8}.ss-secondary:active,select:active{background:#badfd5}.ss-secondary:disabled,select:disabled,input:disabled,textarea:disabled{background:#d5eee8;color:#486561}a{color:#0c534a;text-underline-offset:.2em}a:hover{color:#073b35}:focus-visible{outline:3px solid var(--text);outline-offset:3px}[data-tool-output]{animation:clip-in 150ms ease-out}@keyframes clip-in{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){[data-tool-output]{animation:none}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "mic-capture"
+    "executableCapabilityIds": [
+      "mic-capture"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Mic Test",
-        "href": "/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Mic Test",
+          "href": "/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Mic Test is an independent site run by its owner.",
+  "analyticsTags": {
+    "ga4": "G-FC535W0DQ6",
+    "clarity": "zyix6cmd74",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "mictest.top"
+    }
   }
-],
-  "footerNote": "Mic Test is an independent site run by its owner."
 }

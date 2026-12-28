@@ -33,7 +33,7 @@ for (const engine of [chromium, webkit]) {
       assert.deepEqual(await page.evaluate('window.micTestSessions.map(track => track.readyState)'),
         attempt === 1 ? ['live'] : ['ended', 'live']);
       step = `take ${attempt}: record and stop`;
-      await primary.click();
+      await tool.getByRole('button', { name: 'Record', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('#tool progress')?.value >= 0.6);
       await primary.click();
       await page.locator('#tool[data-state="success"] audio').waitFor({ state: 'attached' });

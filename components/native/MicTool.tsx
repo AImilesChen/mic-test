@@ -356,6 +356,7 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
           else if (phase !== 'finalizing') void connect(selected);
         }}>{action}</PrimaryAction>
         {phase === 'idle' && <p>{ui.micHint}</p>}
+        {phase === 'ready' && <p>{ui.recordingLimit}</p>}
       </div>
     </section>
   </div>;
