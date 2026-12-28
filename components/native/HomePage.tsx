@@ -20,7 +20,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <h3>{index + 1}. {step.title}</h3><p>{inline(step.body)}</p>
         </li>)}</ol>}
         {section.items && <ul className="mic-notes ss-switcher ss-grid">{section.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{inline(item.body)}</p></li>)}</ul>}
-        {section.id === 'site-owner' && <a href="/contact/">{ui.contactNav}</a>}
+        {section.id === 'operator' && <p><a href="/contact/">{ui.contactNav}</a></p>}
       </Section>)}
     </main>
     <SiteFooter config={config} />

@@ -136,6 +136,7 @@ main :is(h1, h2, h3, .ss-lead, .ss-hero-intro > p) { text-wrap: balance; }
 .mic-footer nav ul { display: grid; gap: 0 var(--ss-group); padding: 0; list-style: none; }
 .mic-footer nav a { text-decoration: underline; }
 .mic-answer-row { padding-block: var(--ss-group); }
+main > .mic-hero ~ #operator > .ss-container { grid-column: feature; inline-size: auto; margin-inline: 0; }
 .mic-answer { margin-block: 0; }
 .mic-inner-hero .ss-head { max-inline-size: min(100%, 65ch); }
 .mic-policy-index ul, .mic-contact-topics { display: grid; gap: var(--ss-related) var(--ss-group); list-style: none; padding: 0; margin: 0; }
