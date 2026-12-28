@@ -1,51 +1,36 @@
 {
-  "title": "Mic Test Privacy",
-  "description": "See when microphone access starts, where clips stay, and what the site counts.",
-  "h1": "Privacy",
-  "heroText": "Mic Test is an independent site run by its owner. This policy explains what happens to your audio and messages.",
+  "title": "Mic Test | Privacy Policy",
+  "description": "Read about microphone permissions, recordings, usage counts, and privacy requests.",
+  "h1": "Privacy Policy",
+  "heroText": "Mic Test is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
-      "id": "access",
-      "title": "Microphone access",
-      "body": "The [microphone check](/) asks for access only when you start a test. It does not request camera access. You can revoke microphone access in your browser’s site settings."
+      "id": "permissions",
+      "title": "Microphone permission",
+      "body": "Your browser manages microphone permission for the [test](/). You can remove that permission in the browser’s settings for this site."
     },
     {
-      "id": "audio",
-      "title": "Recordings and device details",
-      "body": "Your browser processes the audio. No audio, microphone name, or device identifier is uploaded.",
-      "items": [
-        {
-          "title": "Temporary clip",
-          "body": "The page keeps the clip in memory and discards it when you clear it, start a fresh test, or leave."
-        },
-        {
-          "title": "Saved copy",
-          "body": "A copy you save stays on your device until you delete it. The site cannot delete that copy for you."
-        }
-      ]
+      "id": "recordings",
+      "title": "Recordings and downloads",
+      "body": "The recorder is designed to process your clip in your browser without uploading it. A test clip is temporary unless you download it; manage any downloaded copy where you saved it."
     },
     {
       "id": "counts",
       "title": "Usage counts",
-      "body": "The site uses aggregate counts of visits and actions such as starting a test, finishing playback, and saving a clip to see where the tool needs improvement. See the [cookie notice](/cookies/) for browser storage details."
+      "body": "The site uses aggregate usage counts to understand how people use the test. See the [Cookie Policy](/cookies/) for site storage details."
     },
     {
-      "id": "requests",
-      "title": "Messages and privacy requests",
-      "body": "The site keeps the information you send through the form to handle your message. Use the [contact form](/contact/) to ask about that information or request access, correction, or deletion."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "messages",
+      "title": "Messages and requests",
+      "body": "The site keeps the information you send to handle your message. Use the [contact form](/contact/) to ask about that information or request access, correction, or deletion."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Mic Test Privacy",
-    "url": "https://site.example/privacy/",
+    "headline": "Privacy Policy",
+    "url": "https://mictest.top/privacy/",
     "author": {
       "@type": "Organization",
       "name": "Mic Test"

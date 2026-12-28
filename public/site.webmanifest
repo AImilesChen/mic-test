@@ -1,11 +1,11 @@
 {
   "name": "Mic Test",
   "short_name": "Mic Test",
-  "description": "Choose a microphone, record a short line, and listen back in your browser.",
+  "description": "Choose your microphone, record a short clip, and listen back in your browser.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f9f0f3",
-  "theme_color": "#f9f0f3",
+  "background_color": "#c4e4dd",
+  "theme_color": "#c4e4dd",
   "icons": [
     {
       "src": "/favicon.svg",

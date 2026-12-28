@@ -1,33 +1,33 @@
 {
-  "title": "Mic Test Contact",
-  "description": "Report a microphone test problem, suggest an improvement, or ask about your privacy.",
+  "title": "Mic Test | Contact",
+  "description": "Send a technical question, suggestion, or privacy request to the site owner.",
   "h1": "Contact",
-  "heroText": "Mic Test is an independent site run by its owner. Use the form to write to the owner and leave a reply address if you’d like an answer; there’s no fixed reply time.",
+  "heroText": "Mic Test is an independent site run by its owner. Write through the form and leave a reply address if you want an answer. There’s no fixed reply time.",
   "ctas": [],
   "sections": [
     {
-      "id": "topics",
+      "id": "message",
       "title": "What to include",
-      "body": "Describe what happened in words. Please leave recordings and private conversations out of your message.",
+      "body": "Describe the issue in words. Leave recordings and private conversations out of your message.",
       "items": [
         {
-          "title": "A test stopped working",
-          "body": "Name your browser and say whether you used a built-in, Bluetooth or wired mic. Include the last step that worked and the exact error, if there was one."
+          "title": "A technical problem",
+          "body": "Tell us your browser, what type of mic you used, and which step failed. Include the error text if you saw one."
         },
         {
           "title": "A suggestion",
-          "body": "What did you want to hear or measure? Tell us where you got stuck and what would have helped."
+          "body": "Say what you wanted to check and what would have helped at that point in the test."
         },
         {
           "title": "A privacy request",
-          "body": "Say what you want to access, correct or delete. For an earlier message, include the reply address you used. Don’t send passwords or identity documents."
+          "body": "Say what you want to access, correct, or delete. If the request concerns an earlier message, include the reply address you used. Read the [Privacy Policy](/privacy/) for how messages are handled."
         }
       ]
     },
     {
-      "id": "support-scope",
-      "title": "Problems outside the test",
-      "body": "If playback sounds clear in [Mic Test](/) but not in a call, ask the meeting app provider about its audio settings. For repairs, contact the microphone manufacturer."
+      "id": "outside",
+      "title": "Outside the test",
+      "body": "For call settings that differ from the [test](/), contact your meeting app provider. For microphone repairs, contact the manufacturer."
     }
   ]
 }
