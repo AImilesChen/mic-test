@@ -1,35 +1,25 @@
 {
-  "title": "Mic Test Cookie Policy",
-  "description": "See how Mic Test counts page views and clicks without analytics cookies, and how browser privacy signals affect those counts.",
+  "title": "Cookie Policy — Mic Test",
+  "description": "Cookie Policy for Mic Test: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Mic Test does not use non-essential cookies.",
+  "heroText": "This page states the cookie policy for Mic Test. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
       "id": "cookies",
-      "title": "How we count visits",
-      "body": "We count page views and clicks in aggregate without cookies, visitor or session identifiers, or storage on your device. We do not count visits from browsers that send Do Not Track or Global Privacy Control."
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "browser-settings",
-      "title": "Cookies and browser settings",
-      "body": "Microphone permissions are separate from cookie settings: blocking cookies does not revoke access you already granted for a retest. Your device’s mute setting and input gain affect the input level, while playback uses your sound output; these are not cookie settings."
-    },
-    {
-      "id": "policy-changes",
-      "title": "Changes to this policy",
-      "body": "If we introduce analytics or advertising cookies, we will update this policy first and ask for consent. Read the [Privacy Policy](/privacy/) for how we handle microphone data."
-    },
-    {
-      "id": "operator",
-      "title": "Who runs the site",
-      "body": "Mic Test is an independent site run by its owner. Use the [contact form](/contact/) to ask about this policy, or return to the [free microphone check](/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://mictest.top/cookies/"
+    "dateModified": "2026-12-28"
   }
 }

@@ -1,39 +1,45 @@
 {
-  "title": "Mic Test | Privacy Policy",
-  "description": "Read about microphone permissions, recordings, usage counts, and privacy requests.",
+  "title": "Privacy Policy — Mic Test",
+  "description": "Privacy Policy for Mic Test: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "Mic Test is an independent site run by its owner.",
+  "heroText": "This page states the privacy policy for Mic Test. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "permissions",
-      "title": "Microphone permission",
-      "body": "Your browser manages microphone permission for the [test](/). You can remove that permission in the browser’s settings for this site."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "recordings",
-      "title": "Recordings and downloads",
-      "body": "The recorder is designed to process your clip in your browser without uploading it. A test clip is temporary unless you download it; manage any downloaded copy where you saved it."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
     },
     {
-      "id": "counts",
-      "title": "Usage counts",
-      "body": "The site uses aggregate usage counts to understand how people use the test. See the [Cookie Policy](/cookies/) for site storage details."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
     },
     {
-      "id": "messages",
-      "title": "Messages and requests",
-      "body": "The site keeps the information you send to handle your message. Use the [contact form](/contact/) to ask about that information or request access, correction, or deletion."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "url": "https://mictest.top/privacy/",
-    "author": {
-      "@type": "Organization",
-      "name": "Mic Test"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-28"
   }
 }

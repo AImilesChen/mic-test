@@ -10,7 +10,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} currentPath="/" />
     <main id="main">
-      <HeroTool title={content.h1} intro={content.heroText} className="mic-hero"><MicTool ui={ui} /></HeroTool>
+      <HeroTool title={content.h1} className="mic-hero"><MicTool ui={ui} /></HeroTool>
+      <div className="ss-lines"><p className="mic-answer">{inline(content.heroText)}</p></div>
       {content.sections.map(section => section.id === 'try-it' ? <Fragment key={section.id}>
         {!!content.faq?.length && <Section title={ui.faq} id="faq"><Faq items={content.faq} /></Section>}
         <Closing className="pt-0" id={section.id} title={section.title} line={section.body} action={<a className="ss-primary" href="#tool">{content.ctas[0]?.label || ui.startMic}</a>} />

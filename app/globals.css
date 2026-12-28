@@ -116,3 +116,12 @@ main :is(h1, h2, h3, .ss-lead, .ss-hero-intro > p) { text-wrap: balance; }
   background: var(--surface-alt);
   font-weight: 600;
 }
+
+/* The mint field carries the recorder; the live waveform supplies the detail. */
+.mic-header { background: var(--background); }
+.mic-hero h1 { text-wrap: balance; }
+.mic-answer { max-inline-size: 85ch; margin-inline: auto; margin-block: var(--space-l) 0; text-wrap: pretty; }
+.mic-hero .mic-tool { background: var(--surface); }
+.mic-tool .ss-field-control { border-width: 2px; }
+.mic-tool .ss-field-control:active:not(:disabled) { background-color: #badfd5; }
+.mic-tool .ss-primary:active:not(:disabled) { background-color: #073b35; }

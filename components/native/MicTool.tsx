@@ -311,15 +311,15 @@ export default function MicTool({ ui }: { ui: ReturnType<typeof uiStringsFor> })
   const showLive = phase === 'ready' || recording;
   const showTake = take && (phase === 'success' || phase === 'error');
   const action = pending ? ui.cancel : phase === 'ready' ? ui.recordMic : phase === 'recording' ? ui.stopMic : phase === 'finalizing' ? ui.finalizing : phase === 'success' ? ui.againMic : phase === 'error' ? ui.retryMic : ui.startMic;
-  return <div id="tool" data-capability="mic-capture" data-operation="mic-capture" data-state={recording ? 'working' : phase} data-error={error?.code}>
-    <section className="ss-tool mic-tool" aria-label={ui.mic}>
+  return <div id="tool" data-state={recording ? 'recording' : phase}>
+    <section className="ss-tool mic-tool" aria-label={ui.mic} data-capability="mic-capture" data-operation="mic-capture" data-state={recording ? 'working' : phase === 'success' || phase === 'error' ? phase : 'idle'} data-error={error?.code}>
       <Field label={ui.mic} htmlFor="microphone">
         <select className="ss-field-control" id="microphone" data-tool-input="microphone" data-input="microphone" value={selected} disabled={pending || recording} onChange={e => { if (selected !== e.target.value) void connect(e.target.value); }}>
           <option value="default">{ui.defaultMic}</option>
           {devices.map((d, i) => <option key={d.deviceId} value={d.deviceId}>{d.label || formatMessage(ui.unnamedMic, { number: i + 1 })}</option>)}
         </select>
       </Field>
-      {showLive && <div className="mic-signal">
+      {showLive && <div className="mic-signal" data-live-level>
         <p data-active-mic>{formatMessage(ui.activeMic, { name })}</p>
         <Wave values={wave} label={ui.liveWave} />
         <p data-signal>{signal ? ui.signal : ui.quiet}</p>
