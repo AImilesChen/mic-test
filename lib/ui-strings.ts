@@ -19,6 +19,7 @@
 const primary = {
   replyAddress: "Reply email (optional)", noteLabel: "Message", sendNote: "Send message", sendingNote: "Sending…", sentNote: "Message saved. Thank you.", failedNote: "Message not saved. Check your email address and connection, then try again.", noteRequired: "Please describe the issue before sending.", returnMic: "Open Mic Test",
   skip: "Skip to content",
+  policyContents: "On this page",
   mainNav: "Main navigation",
   contactNav: "Contact",
   menu: "Menu",

@@ -7,13 +7,13 @@
   "sections": [
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "Cookies and usage counts",
+      "body": "Mic Test uses no non-essential cookies, so there is no consent banner. The live site counts page views and clicks in aggregate without analytics cookies, browser storage or a visitor or session identifier. Browsers that send Do Not Track or Global Privacy Control are excluded. Allowing microphone access for [Mic Test](/) is a browser permission. For what happens to recordings and contact messages, read the [Privacy Policy](/privacy/). If analytics or advertising cookies are introduced, this policy will be updated before they are used."
     },
     {
       "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "title": "Independent site",
+      "body": "Mic Test is independent and is not affiliated with any browser, operating-system or microphone maker. For questions about this policy, use the [contact form](/contact/)."
     }
   ],
   "schema": {

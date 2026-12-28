@@ -8,26 +8,26 @@
     {
       "id": "message",
       "title": "What to include",
-      "body": "Describe the issue in words. Leave recordings and private conversations out of your message.",
+      "body": "Describe what happened in words. Please leave recordings and private conversations out of your message.",
       "items": [
         {
           "title": "A technical problem",
-          "body": "Tell us your browser, what type of mic you used, and which step failed. Include the error text if you saw one."
+          "body": "Name your browser and microphone. Tell us whether the problem came up when allowing access, recording, or listening back. Include the error text if one appeared."
         },
         {
           "title": "A suggestion",
-          "body": "Say what you wanted to check and what would have helped at that point in the test."
+          "body": "Tell us what you wanted to check and what would have made that step easier."
         },
         {
           "title": "A privacy request",
-          "body": "Say what you want to access, correct, or delete. If the request concerns an earlier message, include the reply address you used. Read the [Privacy Policy](/privacy/) for how messages are handled."
+          "body": "Say what you want to access, correct, or delete. For a previous message, include the reply address you used. See the [Privacy Policy](/privacy/) for how we handle messages."
         }
       ]
     },
     {
       "id": "outside",
       "title": "Outside the test",
-      "body": "For call settings that differ from the [test](/), contact your meeting app provider. For microphone repairs, contact the manufacturer."
+      "body": "If the [Mic Test](/) recording sounds right but people can’t hear you on a call, check the selected input in the meeting app or contact its provider. For microphone repairs, contact the manufacturer."
     }
   ]
 }

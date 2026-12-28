@@ -7,33 +7,33 @@
   "sections": [
     {
       "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "Microphone permission",
+      "body": "[Mic Test](/) asks for microphone access when you select Start test. Allowing access lets the browser open the selected microphone and show its live level; a recording starts only when you select Record. You can remove access in your browser’s site settings. The browser uses your selected input and settings to provide the test you requested."
     },
     {
       "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "title": "What stays in your browser",
+      "body": "Your browser reads the microphone inputs, measures the signal, and records and plays back your take. It does not send the audio, device names or device identifiers to Mic Test or to another processor."
     },
     {
       "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "title": "How long a take stays",
+      "body": "A take lasts up to 10 seconds. It stays in this tab until you clear it, replace it with a new take, reload, or close the page. Download WAV copies it to your device; clearing the take in the tool does not delete that copy."
     },
     {
       "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "title": "Messages and privacy requests",
+      "body": "If you use the [contact form](/contact/), Mic Test stores your message and reply address to handle your request. You can use the same form to ask what information relates to you, request a correction or ask us to delete it. Please don’t include a recording or a private conversation."
     },
     {
       "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "title": "Independent operation",
+      "body": "Mic Test is independent. It is not affiliated with, sponsored by, or endorsed by the makers of the browsers, devices, or calling apps you use. Their trademarks belong to their respective owners."
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Anonymous usage counts",
+      "body": "The live site counts page views, clicks and basic test outcomes in aggregate. The counts use no analytics cookies, analytics storage, visitor identifiers or session identifiers, and do not include audio or file names. Browsers that send Do Not Track or Global Privacy Control are excluded. See the [Cookie Policy](/cookies/) for details."
     }
   ],
   "schema": {

@@ -7,48 +7,48 @@
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "title": "Acceptable use",
+      "body": "Only record sound you have permission to capture. Follow the laws that apply to you and respect other people’s rights. Do not disrupt or overload the site, bypass its restrictions, or scrape it at volume with automated tools."
     },
     {
       "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "title": "What a test can tell you",
+      "body": "[Mic Test](/) checks the input your browser uses. It cannot guarantee another app uses the same microphone or settings. The site is provided as is, without express or implied warranties about accuracy, fitness for a particular purpose, or uninterrupted availability."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+      "body": "To the extent the law allows, the operator is not liable for indirect, incidental, or consequential losses arising from using or being unable to use the site, including loss of recordings. Download any take you want to keep before closing or refreshing the page."
     },
     {
       "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+      "title": "Access to the site",
+      "body": "The operator may suspend or end access for use that breaks these terms, and may change or discontinue the site or its features."
     },
     {
       "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "title": "Independence",
+      "body": "Mic Test is independent. It is not affiliated with, sponsored by, or endorsed by the microphone makers, browsers, or meeting apps it refers to. Their trademarks belong to their respective owners."
     },
     {
       "id": "terms",
-      "title": "Terms",
-      "body": "By using Mic Test you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
+      "title": "Using Mic Test",
+      "body": "By using Mic Test you agree to these terms. The site is free and needs no account. If you do not agree to these terms, stop using the site."
     },
     {
       "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+      "title": "Your recordings",
+      "body": "Your recordings remain yours. The browser processes them for playback or download and does not send them to the operator. You are responsible for what you record and how you use it."
     },
     {
       "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Mic Test or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+      "title": "Site materials",
+      "body": "The site’s text, design, code, and images belong to the operator or its licensors. You may use recordings you create for personal or commercial purposes if you have the necessary rights. You may not copy or resell the site itself without permission."
     },
     {
       "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+      "title": "Changes to these terms",
+      "body": "Updated terms apply when published on this page. Continuing to use Mic Test after an update means you accept the updated terms. Use the [contact form](/contact/) to ask a question about these terms."
     }
   ],
   "schema": {

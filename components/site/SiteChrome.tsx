@@ -8,20 +8,20 @@ export function SiteHeader({ config, currentPath: fallback }: { config: SiteConf
   const currentPath = (usePathname() || fallback || '/').replace(/\/?$/, '/');
   const ui = uiStringsFor(config.language);
   const links = config.nav ?? [];
+  const contact = (config.footerGroups ?? []).flatMap(group => group.links).find(link => link.href === "/contact/");
+  const navigation = contact && !links.some(link => link.href === contact.href) ? [...links, contact] : links;
   return <header className="ss-header ss-lines mic-header" data-chrome="site">
     <a className="mic-skip" href="#main">{ui.skip}</a>
     <div className="ss-header-row ss-repel">
       <a className="ss-brand ss-cluster" href="/" aria-current={currentPath === "/" ? "page" : undefined} aria-label={ui.homeLink}>
         {config.brandLogo && <img src={config.brandLogo} alt="" width={32} height={32} />}
-        {config.brandName}
+        <span>{config.brandName}</span>
       </a>
       <nav aria-label={ui.mainNav} className="mic-nav">
-        {links.filter(link => link.href !== "/").map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
-        <a href="/contact/" aria-current={currentPath === '/contact/' ? 'page' : undefined}>{ui.contactNav}</a>
+        {navigation.filter(link => link.href !== '/').map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
       </nav>
       <details className="mic-menu"><summary>{ui.menu}</summary><nav aria-label={ui.mainNav}>
-        {links.map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
-        <a href="/contact/" aria-current={currentPath === '/contact/' ? 'page' : undefined}>{ui.contactNav}</a>
+        {navigation.map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
       </nav></details>
     </div>
   </header>;

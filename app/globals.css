@@ -125,3 +125,34 @@ main :is(h1, h2, h3, .ss-lead, .ss-hero-intro > p) { text-wrap: balance; }
 .mic-tool .ss-field-control { border-width: 2px; }
 .mic-tool .ss-field-control:active:not(:disabled) { background-color: #badfd5; }
 .mic-tool .ss-primary:active:not(:disabled) { background-color: #073b35; }
+
+.mic-header { background: var(--surface-alt); }
+.mic-header .ss-header-row { gap: var(--ss-related); }
+.mic-header .ss-brand { min-inline-size: 0; overflow-wrap: anywhere; }
+.mic-nav a, .mic-menu a, .mic-footer a { min-block-size: 44px; }
+.mic-menu summary { min-block-size: 44px; background: var(--surface); border-radius: var(--radius); }
+.mic-menu summary:hover { background: var(--background); }
+.mic-menu summary:active { background: #badfd5; }
+.mic-footer nav ul { display: grid; gap: 0 var(--ss-group); padding: 0; list-style: none; }
+.mic-footer nav a { text-decoration: underline; }
+.mic-answer-row { padding-block: var(--ss-group); }
+.mic-answer { margin-block: 0; }
+.mic-inner-hero .ss-head { max-inline-size: min(100%, 65ch); }
+.mic-policy-index ul, .mic-contact-topics { display: grid; gap: var(--ss-related) var(--ss-group); list-style: none; padding: 0; margin: 0; }
+.mic-policy-index a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+.mic-privacy .mic-policy-index ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.mic-policy-entry p, .mic-contact-notes p { max-inline-size: min(100%, 85ch); }
+.mic-terms-grid > .mic-policy-index, .mic-terms-text { grid-column: feature; }
+.mic-terms-grid > .mic-policy-index { padding-block: var(--ss-group); }
+.mic-terms-text .mic-policy-entry > .ss-container { grid-column: full; inline-size: auto; margin-inline: 0; }
+.mic-contact .mic-inner-hero .ss-container { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mic-contact-topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.mic-contact-topics p { margin-block: var(--ss-related) 0; }
+.mic-message { background: var(--surface); padding: var(--ss-group); border-radius: var(--radius); }
+.mic-message :is(input,textarea):hover { background: var(--surface-alt); }
+@media (min-width: 61rem) {
+  .mic-terms-grid { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: var(--ss-group); inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter)); margin-inline: auto; }
+  .mic-terms-grid > .mic-policy-index, .mic-terms-text { grid-column: auto; }
+  .mic-terms-grid > .mic-policy-index { padding-block: var(--ss-section); }
+  .mic-contact .mic-inner-hero .ss-container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+}
